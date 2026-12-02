@@ -128,3 +128,28 @@ test("every cardinal in the Numbers category carries its digit value", () => {
   assert.equal(byWord["die Null"], 0);
   assert.equal(byWord["die Hälfte"], undefined);
 });
+
+test("link preview tags point at real files and quote the real word counts", () => {
+  const html = fs.readFileSync(base + "index.html", "utf8");
+  const meta = (key) => {
+    const m = html.match(new RegExp(`(?:property|name)="${key}"\\s+content="([^"]*)"`));
+    assert.ok(m, `missing ${key}`);
+    return m[1];
+  };
+  const site = "https://unknown-x0.github.io/Deutsch-Studieren/";
+  assert.equal(meta("og:url"), site);
+  assert.equal(meta("twitter:card"), "summary_large_image");
+  const image = meta("og:image");
+  assert.ok(image.startsWith(site), image);
+  const icons = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(icons.length, 3);
+  for (const file of [image.slice(site.length), ...icons]) assert.ok(fs.existsSync(base + file), file);
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(base + "words.js", "utf8"), { window });
+  const words = window.GERMAN_WORDS;
+  const count = words.length.toLocaleString("en-US");
+  const categories = new Set(words.map((w) => w.category)).size;
+  for (const text of [meta("og:description"), meta("description"), fs.readFileSync(base + "assets/og-card.html", "utf8")]) {
+    assert.ok(text.includes(`${count} words`) && text.includes(`${categories} categories`), text.slice(0, 80));
+  }
+});
