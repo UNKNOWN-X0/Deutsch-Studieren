@@ -68,9 +68,14 @@ js/spaced-repetition.js                     Word weights and local progress stor
 js/vocabulary-api.js                        Topic search and translation requests
 tests/                                      Functionality regression tests
 assets/preview.png                          Screenshot for this README
+assets/og-card.html, og-image.png           Link preview card source and its 1200×630 render
+assets/icon.svg, favicon-32.png,
+  apple-touch-icon.png                      Browser tab and home-screen icons
 ```
 
 The app uses classic browser scripts. Keep the script order in `index.html` when changing module files.
+
+Link previews (LinkedIn, Slack, iMessage, X) use the `og:` and `twitter:` tags in `index.html`. Their `og:url` and `og:image` are absolute GitHub Pages addresses, so change them if the site moves. After editing `assets/og-card.html`, screenshot it at 1200×630 into `assets/og-image.png`; the tests check that the quoted word and category counts match `words.js`.
 
 ## Project documents
 

@@ -60,9 +60,9 @@
     "semantic_hash": "9bb435dc8ec89837518a9bfa2545e6a0"
   },
   "tests/functionality.test.cjs": {
-    "mtime": 1795052738.1812756,
-    "seen": 1795076482.7492428,
-    "ast_hash": "e3df6755b03cf513fda58451f3e056c1",
+    "mtime": 1796202269.660033,
+    "seen": 1796202336.10608,
+    "ast_hash": "9f3de309ff9ea8ee744e2910106b9cfb",
     "semantic_hash": ""
   },
   "words.js": {
@@ -72,15 +72,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795051835.3924682,
-    "seen": 1795076482.749245,
-    "ast_hash": "6b60bad26ed26d6c722cb656944b6862",
+    "mtime": 1796202288.8143234,
+    "seen": 1796202336.106084,
+    "ast_hash": "d964cf6f361bd48af63dccee7ab91ccb",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1795078330.455535,
-    "seen": 1795079034.097376,
-    "ast_hash": "8208a545d52418a244e2326141630191",
+    "mtime": 1796202245.8150456,
+    "seen": 1796202336.10609,
+    "ast_hash": "55b551fa38db4d2de34b3866f53687a1",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -111,6 +111,36 @@
     "mtime": 1795076738.873914,
     "seen": 1795079034.097358,
     "ast_hash": "81a8a18969423437331ae3a684f19614",
+    "semantic_hash": ""
+  },
+  "assets/og-card.html": {
+    "mtime": 1796202176.065608,
+    "seen": 1796202336.106087,
+    "ast_hash": "ba975ac36e4a21af1a0d1b03cfd69a4a",
+    "semantic_hash": ""
+  },
+  "assets/apple-touch-icon.png": {
+    "mtime": 1796202223.6326966,
+    "seen": 1796202336.106092,
+    "ast_hash": "e324c047e86e4142d8c750bbbff39974",
+    "semantic_hash": ""
+  },
+  "assets/favicon-32.png": {
+    "mtime": 1796202224.1355245,
+    "seen": 1796202336.1060932,
+    "ast_hash": "ed309378df3122168330e163fe086928",
+    "semantic_hash": ""
+  },
+  "assets/icon.svg": {
+    "mtime": 1796202175.9708076,
+    "seen": 1796202336.1060941,
+    "ast_hash": "b073fe503b8107009a6e6939cb375b7b",
+    "semantic_hash": ""
+  },
+  "assets/og-image.png": {
+    "mtime": 1796202202.8856966,
+    "seen": 1796202336.106096,
+    "ast_hash": "9d2ba9229a475b00a5940b1b2e9d6d56",
     "semantic_hash": ""
   }
 }

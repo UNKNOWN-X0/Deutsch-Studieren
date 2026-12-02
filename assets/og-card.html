@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Source of assets/og-image.png, the 1200×630 link preview card.
+  Re-render after editing: open this file at a 1200×630 viewport and screenshot it,
+  for example with Playwright: page.setViewportSize({ width: 1200, height: 630 }); page.screenshot().
+  The word count and category count come from words.js (1,663 words, 21 categories).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deutsch Studieren preview card</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #2d1810 100%);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+      }
+      .band {
+        background: linear-gradient(135deg, #d00 0%, #ffce00 100%);
+        padding: 28px 56px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .band img { width: 64px; height: 64px; }
+      .band h1 { font-size: 54px; font-weight: 800; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+      .main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 470px;
+        gap: 52px;
+        padding: 44px 56px;
+        align-items: center;
+      }
+      .pitch h2 { font-size: 52px; line-height: 1.1; }
+      .pitch p { margin-top: 24px; font-size: 27px; line-height: 1.45; color: #d4d4d4; }
+      .pitch strong { color: #ffce00; }
+      .quiz {
+        border: 2px solid rgba(255, 206, 0, 0.45);
+        border-radius: 22px;
+        background: rgba(30, 30, 30, 0.95);
+        padding: 30px;
+      }
+      .label { font-size: 18px; font-weight: 800; letter-spacing: 0.12em; color: #ffce00; }
+      .word { margin: 12px 0 22px; font-size: 44px; font-weight: 800; }
+      .word span { color: #a3a3a3; font-weight: 600; }
+      .option {
+        border: 2px solid #3a3a3a;
+        border-radius: 12px;
+        padding: 12px 20px;
+        font-size: 26px;
+        margin-top: 12px;
+        background: #121212;
+      }
+      .option.right { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #bbf7d0; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="band">
+      <img src="icon.svg" alt="" />
+      <h1>Deutsch Studieren</h1>
+    </div>
+    <div class="main">
+      <div class="pitch">
+        <h2>Learn German words in your browser</h2>
+        <p><strong>1,663</strong> words in <strong>21</strong> categories. Type, pick, or match, both directions. Missed words come back more often. No account.</p>
+      </div>
+      <div class="quiz">
+        <div class="label">GERMAN → ENGLISH</div>
+        <div class="word"><span>der</span> Schmetterling</div>
+        <div class="option">dragonfly</div>
+        <div class="option right">butterfly ✓</div>
+        <div class="option">caterpillar</div>
+      </div>
+    </div>
+  </body>
+</html>
