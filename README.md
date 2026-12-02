@@ -1,6 +1,7 @@
 # Deutsch Studieren
 
 [![Live site](https://img.shields.io/badge/live%20site-GitHub%20Pages-2ea44f?logo=github)](https://unknown-x0.github.io/Deutsch-Studieren/)
+[![Checks](https://github.com/UNKNOWN-X0/Deutsch-Studieren/actions/workflows/checks.yml/badge.svg)](https://github.com/UNKNOWN-X0/Deutsch-Studieren/actions/workflows/checks.yml)
 [![Version](https://img.shields.io/github/v/tag/UNKNOWN-X0/Deutsch-Studieren?label=version)](https://github.com/UNKNOWN-X0/Deutsch-Studieren/tags)
 [![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -54,6 +55,8 @@ node --test tests/*.test.cjs
 ```
 
 The tests load the scripts against a fake page and check the practice modes, scoring, and progress storage.
+
+The Checks workflow runs these tests on every pull request and push to `main`. A push to `main` deploys the site to GitHub Pages only after they pass; there is no Jekyll build.
 
 ## Project structure
 
