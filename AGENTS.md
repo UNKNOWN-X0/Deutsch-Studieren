@@ -10,3 +10,9 @@ not a separate workflow guide.
 
 - **Graphify:** This repository has a persistent index at `graphify-out/graph.json`. Follow the workspace [Graphify graph standard](../../STANDARDS.md#graphify-graph-standard).
 - **Archify:** Diagrams for this repository belong in its `.archify/` folder. Follow the workspace [Archify diagram standard](../../STANDARDS.md#archify-diagram-standard); HTML diagrams are snapshots.
+
+## Agents
+
+This project's specialists live in `.claude/agents/` and run on the tiers in the workspace [ROLES.md](../../ROLES.md); the department lead hands them work.
+
+- `de-vocab-curator`: Vocabulary curator for Deutsch-Studieren. Use to add or correct entries in words.js: article, plural, umlaut spelling, meaning and category, checked against a dictionary source.
