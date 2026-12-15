@@ -1,17 +1,17 @@
-# Graph Report - Deutsch-Studieren  (2026-12-02)
+# Graph Report - Deutsch-Studieren  (2026-12-14)
 
 ## Corpus Check
-- 17 files · ~33,724 words
+- 17 files · ~33,773 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .css 1)
+- Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .css 1)
 
 ## Summary
-- 151 nodes · 165 edges · 16 communities (13 shown, 3 thin omitted)
+- 152 nodes · 166 edges · 16 communities (14 shown, 2 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92846c3f`
+- Built from commit: `9ed0f73f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,16 +33,16 @@
 - steps
 
 ## God Nodes (most connected - your core abstractions)
-1. `deploy` - 8 edges
-2. `init()` - 8 edges
+1. `init()` - 8 edges
+2. `deploy` - 8 edges
 3. `steps` - 6 edges
 4. `steps` - 6 edges
 5. `Roadmap` - 6 edges
 6. `German vocabulary practice` - 6 edges
 7. `German Word Practice page` - 6 edges
 8. `Online topic-based vocabulary` - 5 edges
-9. `on` - 4 edges
-10. `with` - 4 edges
+9. `handleStart()` - 4 edges
+10. `newWord()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `handleSubmit()` --indirect_call--> `newWord()`  [INFERRED]
@@ -59,7 +59,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 3 thin omitted)
+## Communities (16 total, 2 thin omitted)
 
 ### Community 0 - "DOM and Progress State"
 Cohesion: 0.07
@@ -105,6 +105,10 @@ Nodes (3): filtered, matchingPairs, usedWords
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: How should DeutschStudieren's architecture and graph cover its full learning journey, state, external services, and deployment?, Source Nodes
 
+### Community 13 - "Project instructions"
+Cohesion: 0.50
+Nodes (3): Agents, Project data, Project instructions
+
 ### Community 14 - "deploy"
 Cohesion: 0.15
 Nodes (13): cancel-in-progress, group, concurrency, environment, if, needs, permissions, runs-on (+5 more)
@@ -115,14 +119,14 @@ Nodes (11): steps, steps, ACTIONLINT, env, id, name, run, uses (+3 more)
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `Accuracy, answer count, and streak display`, `Datamuse related-word service`, `MyMemory translation service`, `Performance-weighted spaced repetition`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 79 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 80 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `deploy` connect `deploy` to `checks.yml`, `steps`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `init()` (e.g. with `handleSubmit()` and `resetProgress()`) actually correct?**
   _`init()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Accuracy, answer count, and streak display`, `Datamuse related-word service`, `MyMemory translation service` to the rest of the system?**
