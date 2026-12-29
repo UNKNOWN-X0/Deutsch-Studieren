@@ -1,17 +1,17 @@
-# Graph Report - Deutsch-Studieren  (2026-12-14)
+# Graph Report - Deutsch-Studieren  (2026-12-29)
 
 ## Corpus Check
-- 17 files · ~33,773 words
+- 18 files · ~33,927 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 4, .css 1)
 
 ## Summary
-- 152 nodes · 166 edges · 16 communities (14 shown, 2 thin omitted)
+- 156 nodes · 170 edges · 17 communities (14 shown, 3 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 9 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9ed0f73f`
+- Built from commit: `f410c6d2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,18 +31,19 @@
 - Project instructions
 - deploy
 - steps
+- quick.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `init()` - 8 edges
-2. `deploy` - 8 edges
+1. `deploy` - 8 edges
+2. `init()` - 8 edges
 3. `steps` - 6 edges
 4. `steps` - 6 edges
 5. `Roadmap` - 6 edges
 6. `German vocabulary practice` - 6 edges
 7. `German Word Practice page` - 6 edges
 8. `Online topic-based vocabulary` - 5 edges
-9. `handleStart()` - 4 edges
-10. `newWord()` - 4 edges
+9. `on` - 4 edges
+10. `with` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `handleSubmit()` --indirect_call--> `newWord()`  [INFERRED]
@@ -59,7 +60,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 2 thin omitted)
+## Communities (17 total, 3 thin omitted)
 
 ### Community 0 - "DOM and Progress State"
 Cohesion: 0.07
@@ -119,14 +120,14 @@ Nodes (11): steps, steps, ACTIONLINT, env, id, name, run, uses (+3 more)
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `Accuracy, answer count, and streak display`, `Datamuse related-word service`, `MyMemory translation service`, `Performance-weighted spaced repetition`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 80 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 81 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `deploy` connect `deploy` to `checks.yml`, `steps`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `init()` (e.g. with `handleSubmit()` and `resetProgress()`) actually correct?**
   _`init()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Accuracy, answer count, and streak display`, `Datamuse related-word service`, `MyMemory translation service` to the rest of the system?**
@@ -134,8 +135,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `DOM and Progress State` be split into smaller, more focused modules?**
   _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
 - **Why does `jobs` connect `checks.yml` to `deploy`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `Practice Page and Modes` be split into smaller, more focused modules?**
   _Cohesion score 0.13725490196078433 - nodes in this community are weakly interconnected._
 - **Why does `steps` connect `steps` to `deploy`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._

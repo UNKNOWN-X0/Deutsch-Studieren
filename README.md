@@ -51,12 +51,12 @@ Practice progress is stored in your browser's local storage under `germanSRS`; c
 ## Tests
 
 ```sh
-node --test tests/*.test.cjs
+tests/quick.sh
 ```
 
-The tests load the scripts against a fake page and check the practice modes, scoring, and progress storage.
+It needs [Node.js](https://nodejs.org/) and runs two checks: the syntax of `words.js` and every file in `js/`, then the unit tests. The unit tests load the scripts against a fake page and check the practice modes, scoring, progress storage, and link preview. Each check prints PASS or FAIL with its time.
 
-The Checks workflow runs these tests on every pull request and push to `main`. A push to `main` deploys the site to GitHub Pages only after they pass; there is no Jekyll build.
+The Checks workflow runs the same script on every pull request and push to `main`. A push to `main` deploys the site to GitHub Pages only after they pass; there is no Jekyll build.
 
 ## Project structure
 
@@ -69,7 +69,7 @@ js/practice.js, js/answers-and-progress.js  Practice flow, scoring, and progress
 js/multiple-choice.js, js/matching.js       Practice mode behavior
 js/spaced-repetition.js                     Word weights and local progress storage
 js/vocabulary-api.js                        Topic search and translation requests
-tests/                                      Functionality regression tests
+tests/                                      Quick check script and functionality regression tests
 assets/preview.png                          Screenshot for this README
 assets/og-card.html, og-image.png           Link preview card source and its 1200×630 render
 assets/icon.svg, favicon-32.png,

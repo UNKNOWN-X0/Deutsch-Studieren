@@ -28,8 +28,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Unit tests (practice modes, scoring, progress, link preview)
-        run: node --test tests/*.test.cjs
+      - name: Quick checks (syntax, unit tests)
+        run: tests/quick.sh
 
   # Publishes the site with GitHub Pages' own workflow deploy (no Jekyll),
   # only after the checks pass on main.
