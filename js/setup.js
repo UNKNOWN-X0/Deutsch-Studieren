@@ -1,6 +1,6 @@
 function init() {
   populateCategories();
-  loadSRSData();
+  srsData = readProgress();
   updateProgressDisplay();
   toggleSourceInputs();
 
@@ -64,6 +64,5 @@ function updateStats() {
   const accuracy =
     totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
   accuracyEl.textContent = accuracy + "%";
-  saveSRSData();
 }
 

@@ -1,8 +1,64 @@
-function loadSRSData() {
-  srsData = JSON.parse(localStorage.getItem("germanSRS")) || {};
+const progressNotice = document.getElementById("progress-notice");
+let canSaveProgress = true;
+
+function useSessionProgress() {
+  canSaveProgress = false;
+  progressNotice.textContent =
+    "You can still practice, but new progress is not saved in this browser.";
 }
+
+function readProgress() {
+  let raw;
+  try {
+    raw = localStorage.getItem("germanSRS");
+  } catch {
+    useSessionProgress();
+    return {};
+  }
+  if (raw === null) return {};
+
+  let saved;
+  try {
+    saved = JSON.parse(raw);
+  } catch {
+    // Keep the original value below, just as for valid JSON of the wrong shape.
+  }
+
+  let progress = {};
+  if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+    const entries = Object.entries(saved);
+    const valid = entries.filter(([, entry]) =>
+      Number.isSafeInteger(entry?.total) && entry.total > 0 &&
+      Number.isSafeInteger(entry.correct) && entry.correct >= 0 &&
+      entry.correct <= entry.total,
+    );
+    if (valid.length === entries.length) return saved;
+    progress = Object.fromEntries(valid);
+  }
+
+  // Never replace an unreadable value unless we can preserve it first.
+  try {
+    const backup = localStorage.getItem("germanSRS.broken");
+    if (backup === null) localStorage.setItem("germanSRS.broken", raw);
+    else if (backup !== raw) {
+      useSessionProgress();
+      return progress;
+    }
+    progressNotice.textContent =
+      "Some progress could not be read. A backup was kept in this browser.";
+  } catch {
+    useSessionProgress();
+  }
+  return progress;
+}
+
 function saveSRSData() {
-  localStorage.setItem("germanSRS", JSON.stringify(srsData));
+  if (!canSaveProgress) return;
+  try {
+    localStorage.setItem("germanSRS", JSON.stringify(srsData));
+  } catch {
+    useSessionProgress();
+  }
 }
 
 function getSRSWeight(word) {
