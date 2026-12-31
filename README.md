@@ -46,7 +46,9 @@ Topic-based vocabulary uses [Datamuse](https://www.datamuse.com/api/) to find re
 
 ## Privacy
 
-Practice progress is stored in your browser's local storage under `germanSRS`; clearing browser storage removes it. Online mode sends the requested topic to Datamuse and the vocabulary terms to MyMemory. Nothing else leaves the browser.
+Practice progress is stored in your browser's local storage under `germanSRS`. If progress is damaged, the app keeps readable entries and backs up the original value as `germanSRS.broken` before saving new answers. If it can't preserve the original or storage is unavailable, you can still practice in memory. Reset Progress and clearing browser storage remove both values.
+
+Online mode sends the requested topic to Datamuse and the vocabulary terms to MyMemory. Nothing else leaves the browser.
 
 ## Tests
 

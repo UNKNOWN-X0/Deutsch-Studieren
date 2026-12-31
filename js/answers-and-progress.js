@@ -74,7 +74,15 @@ function resetProgress() {
       "Are you sure you want to reset all progress? This cannot be undone.",
     )
   ) {
-    localStorage.removeItem("germanSRS");
+    try {
+      localStorage.removeItem("germanSRS");
+      localStorage.removeItem("germanSRS.broken");
+    } catch {
+      progressNotice.textContent = "Could not reset saved progress in this browser.";
+      return;
+    }
+    canSaveProgress = true;
+    progressNotice.textContent = "";
     srsData = {};
     updateProgressDisplay();
     feedbackEl.textContent = "Progress reset successfully!";

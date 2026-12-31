@@ -18,13 +18,109 @@ function el() {
       remove: (x) => classes.delete(x),
       contains: (x) => classes.has(x),
     },
-    addEventListener() {},
+    addEventListener(name, listener) {
+      this["on" + name] = listener;
+    },
     appendChild(x) {
       this.children.push(x);
     },
     focus() {},
   };
 }
+
+// Load the real init and progress scripts, not the scoring stubs used below.
+function startPractice(storage) {
+  const els = {};
+  const get = (id) => (els[id] ||= el());
+  const c = vm.createContext({
+    window: { GERMAN_WORDS: [{ category: "home", word_de: "Haus", word_en: "house" }] },
+    localStorage: storage,
+    document: { getElementById: get, querySelector: get, createElement: el },
+    setTimeout() {},
+    clearTimeout() {},
+    confirm: () => true,
+  });
+  for (const f of ["state", "dom", "setup", "spaced-repetition", "practice", "answers-and-progress"])
+    vm.runInContext(fs.readFileSync(base + "js/" + f + ".js", "utf8"), c);
+  els["category-select"].value = "Home";
+  els["direction-select"].value = "de-to-en";
+  els["source-select"].value = "local";
+  els["mode-select"].value = "input";
+  return els;
+}
+
+function progressStorage(raw) {
+  const data = new Map([["germanSRS", raw]]);
+  return {
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+    removeItem: (key) => data.delete(key),
+  };
+}
+
+async function answerOnce(els) {
+  await els["start-btn"].onclick();
+  assert.equal(els.prompt.textContent, "Haus");
+  els["answer-input"].value = "house";
+  els["submit-btn"].onclick();
+  assert.equal(els["correct-count"].textContent, 1);
+}
+
+for (const raw of ["{bad", "", "[]", "null", "42", "true", '"text"']) {
+  test(`practice recovers from invalid progress: ${JSON.stringify(raw)}`, async () => {
+    const storage = progressStorage(raw);
+    await answerOnce(startPractice(storage));
+    assert.equal(storage.getItem("germanSRS.broken"), raw);
+    assert.equal(JSON.parse(storage.getItem("germanSRS")).Haus_house.correct, 1);
+  });
+}
+
+test("one broken entry does not erase valid progress", async () => {
+  const raw = JSON.stringify({ Haus_house: { correct: 2, total: 3 }, bad: null });
+  const storage = progressStorage(raw);
+  const els = startPractice(storage);
+  await answerOnce(els);
+  const saved = JSON.parse(storage.getItem("germanSRS"));
+  assert.equal(saved.Haus_house.correct, 3);
+  assert.equal(saved.Haus_house.total, 4);
+  assert.equal(storage.getItem("germanSRS.broken"), raw);
+  assert.equal(saved.bad, undefined);
+  els["reset-progress-btn"].onclick();
+  assert.equal(storage.getItem("germanSRS"), null);
+  assert.equal(storage.getItem("germanSRS.broken"), null);
+});
+
+test("if the backup fails, practice continues without overwriting the original", async () => {
+  const storage = progressStorage("{bad");
+  const write = storage.setItem;
+  storage.setItem = (key, value) => {
+    if (key === "germanSRS.broken") throw new Error("Storage full");
+    write(key, value);
+  };
+  const els = startPractice(storage);
+  await answerOnce(els);
+  assert.equal(storage.getItem("germanSRS"), "{bad");
+  assert.match(els["progress-notice"].textContent, /not saved/i);
+});
+
+test("a second damaged save does not overwrite an earlier backup", async () => {
+  const storage = progressStorage("{new");
+  storage.setItem("germanSRS.broken", "{old");
+  const els = startPractice(storage);
+  await answerOnce(els);
+  assert.equal(storage.getItem("germanSRS"), "{new");
+  assert.equal(storage.getItem("germanSRS.broken"), "{old");
+  assert.match(els["progress-notice"].textContent, /not saved/i);
+});
+
+test("valid progress survives reload without creating a backup", async () => {
+  const storage = progressStorage(null);
+  await answerOnce(startPractice(storage));
+  await answerOnce(startPractice(storage));
+  assert.equal(JSON.parse(storage.getItem("germanSRS")).Haus_house.total, 2);
+  assert.equal(storage.getItem("germanSRS.broken"), null);
+});
+
 function de() {
   let timers = [];
   let els = {};

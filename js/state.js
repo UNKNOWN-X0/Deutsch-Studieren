@@ -19,4 +19,4 @@ let matchingTimer = null;
 let answerLocked = false;
 let answerTimer = null;
 
-let srsData = JSON.parse(localStorage.getItem("germanSRS")) || {};
+let srsData = {};
