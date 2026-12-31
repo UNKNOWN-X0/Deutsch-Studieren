@@ -54,7 +54,9 @@ Practice progress is stored in your browser's local storage under `germanSRS`; c
 tests/quick.sh
 ```
 
-It needs [Node.js](https://nodejs.org/) and runs two checks: the syntax of `words.js` and every file in `js/`, then the unit tests. The unit tests load the scripts against a fake page and check the practice modes, scoring, progress storage, and link preview. Each check prints PASS or FAIL with its time.
+The script needs [Node.js](https://nodejs.org/). It checks the syntax of `words.js` and every file in `js/`, then runs `tests/*.test.cjs` with Node's test runner. The tests cover setup, practice modes, scoring, saved progress, stubbed online vocabulary, bundled word data, and link previews. Each check prints PASS or FAIL with its time. Run `node --test tests/*.test.cjs` to see individual results, including TODOs for known faults.
+
+The workspace's full check also runs `BrowserTests/tests/deutsch.spec.js` in Chromium and WebKit. It exercises the app through the browser UI and stubs the online vocabulary requests.
 
 The Checks workflow runs the same script on every pull request and push to `main`. A push to `main` deploys the site to GitHub Pages only after they pass; there is no Jekyll build.
 
