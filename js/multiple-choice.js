@@ -1,8 +1,4 @@
 function setupMultipleChoiceQuestion() {
-  // Hide context examples initially
-  mcContextExampleEl.classList.add("hidden");
-  mcContextExampleEl.textContent = "";
-
   if (direction === "de-to-en") {
     document.getElementById("mc-prompt").textContent =
       current.word_de +
@@ -11,12 +7,6 @@ function setupMultipleChoiceQuestion() {
         : "");
   } else {
     document.getElementById("mc-prompt").textContent = current.word_en;
-  }
-
-  // Show example sentence if available
-  if (current.example_de && current.example_en) {
-    mcContextExampleEl.textContent = `Example: "${current.example_de}" — "${current.example_en}"`;
-    mcContextExampleEl.classList.remove("hidden");
   }
 
   const correctAnswer =

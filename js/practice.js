@@ -9,17 +9,20 @@ async function handleStart() {
   practiceMode = modeSelect.value;
   sourceType = sourceSelect.value;
 
-  // Hide progress section when starting practice
+  // End the old session first, so a failed start never leaves its question on screen
   progressSection.classList.add("hidden");
-  practiceSection.classList.remove("hidden");
+  practiceSection.classList.add("hidden");
+  current = null;
+  filtered = [];
+  showOnlineStatus(false, "");
 
   if (sourceType === "online") {
     const topic = topicInput.value.trim();
     if (!topic) {
-      feedbackEl.textContent =
-        "Please type a topic to fetch words online (e.g. 'cooking', 'space')!";
-      feedbackEl.className = "incorrect";
-      practiceSection.classList.add("hidden");
+      showOnlineStatus(
+        false,
+        "Please type a topic to fetch words online (e.g. 'cooking', 'space')!",
+      );
       return;
     }
     filtered = await fetchOnlineVocabulary(topic);
@@ -29,12 +32,13 @@ async function handleStart() {
   }
 
   if (!filtered.length) {
-    feedbackEl.textContent =
-      "No words found! Try a different category or topic.";
-    feedbackEl.className = "incorrect";
+    // An online load has already said why it found nothing
+    if (sourceType !== "online")
+      showOnlineStatus(false, "No words found! Try a different category.");
     return;
   }
 
+  practiceSection.classList.remove("hidden");
   correctCount = 0;
   totalCount = 0;
   streakCount = 0;
@@ -83,10 +87,6 @@ function newWord() {
 }
 
 function setupInputQuestion() {
-  // Hide context examples initially
-  contextExampleEl.classList.add("hidden");
-  contextExampleEl.textContent = "";
-
   if (direction === "de-to-en") {
     promptEl.textContent =
       current.word_de +
@@ -95,11 +95,5 @@ function setupInputQuestion() {
         : "");
   } else {
     promptEl.textContent = current.word_en;
-  }
-
-  // Show example sentence if available
-  if (current.example_de && current.example_en) {
-    contextExampleEl.textContent = `Example: "${current.example_de}" — "${current.example_en}"`;
-    contextExampleEl.classList.remove("hidden");
   }
 }

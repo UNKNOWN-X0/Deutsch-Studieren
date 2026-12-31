@@ -25,6 +25,7 @@ function el() {
       this.children.push(x);
     },
     focus() {},
+    querySelector: () => el(),
   };
 }
 
@@ -40,7 +41,7 @@ function startPractice(storage) {
     clearTimeout() {},
     confirm: () => true,
   });
-  for (const f of ["state", "dom", "setup", "spaced-repetition", "practice", "answers-and-progress"])
+  for (const f of ["state", "dom", "setup", "spaced-repetition", "vocabulary-api", "practice", "answers-and-progress"])
     vm.runInContext(fs.readFileSync(base + "js/" + f + ".js", "utf8"), c);
   els["category-select"].value = "Home";
   els["direction-select"].value = "de-to-en";

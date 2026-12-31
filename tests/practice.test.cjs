@@ -100,11 +100,10 @@ test("English answers can omit infinitive markers and bracketed notes",
     assert.deepEqual(rejected, []);
   });
 
-test("wrong German answers show the original capitalization of nouns",
-  { todo: "#20 typed corrections lowercase German nouns" }, async () => {
-    const page = createPage({ words: [word("die Straße", "street")] });
-    page.select("direction-select", "en-to-de");
-    await page.start();
-    page.answer("unrelated");
-    assert.match(page.el("feedback").textContent, /die Straße/);
-  });
+test("wrong German answers show the original capitalization of nouns", async () => {
+  const page = createPage({ words: [word("die Straße", "street")] });
+  page.select("direction-select", "en-to-de");
+  await page.start();
+  page.answer("unrelated");
+  assert.match(page.el("feedback").textContent, /die Straße/);
+});

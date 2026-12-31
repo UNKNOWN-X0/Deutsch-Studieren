@@ -17,7 +17,6 @@ async function fetchOnlineVocabulary(topic) {
 
     if (!relatedWords.length) {
       showOnlineStatus(false, "No related words found. Try a different topic.");
-      setTimeout(() => showOnlineStatus(false, ""), 3000);
       return [];
     }
 
@@ -32,12 +31,11 @@ async function fetchOnlineVocabulary(topic) {
         false,
         "Couldn't translate any words. Try a different topic.",
       );
-      setTimeout(() => showOnlineStatus(false, ""), 3000);
       return [];
     }
 
     showOnlineStatus(true, `Loaded ${translated.length} words for "${topic}"!`);
-    setTimeout(() => showOnlineStatus(false, ""), 2500);
+    onlineStatusTimer = setTimeout(() => showOnlineStatus(false, ""), 2500);
     return translated;
   } catch (error) {
     console.error("Error fetching online vocabulary:", error);
@@ -45,7 +43,6 @@ async function fetchOnlineVocabulary(topic) {
       false,
       "Couldn't fetch words online. Please check your connection and try again.",
     );
-    setTimeout(() => showOnlineStatus(false, ""), 3000);
     return [];
   }
 }
@@ -102,8 +99,6 @@ async function translateWordsToGerman(words, category) {
           word_en: word,
           word_en_plural: null,
           category: category.trim().toLowerCase(),
-          example_de: "",
-          example_en: "",
         });
       }
     }
@@ -146,7 +141,10 @@ async function translateSingleWord(word) {
   }
 }
 
+let onlineStatusTimer = null;
+
 function showOnlineStatus(showing, text) {
+  clearTimeout(onlineStatusTimer);
   if (showing) {
     onlineStatusEl.classList.remove("hidden");
     onlineStatusEl.querySelector(".status-text").textContent = text;

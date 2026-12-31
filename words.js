@@ -11048,13 +11048,6 @@ window.GERMAN_WORDS = [
     category: "pronouns",
   },
   {
-    word_de: "es",
-    forms: { plural: null },
-    word_en: "it",
-    word_en_plural: "it",
-    category: "pronouns",
-  },
-  {
     word_de: "uns",
     forms: { plural: null },
     word_en: "us",

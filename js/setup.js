@@ -40,12 +40,13 @@ function toggleSourceInputs() {
 function showProgressSection() {
   practiceSection.classList.add("hidden");
   progressSection.classList.remove("hidden");
+  resetMessageEl.textContent = "";
   updateProgressDisplay();
 }
 
 function hideProgressSection() {
   progressSection.classList.add("hidden");
-  practiceSection.classList.remove("hidden");
+  if (filtered.length) practiceSection.classList.remove("hidden");
 }
 
 function populateCategories() {
