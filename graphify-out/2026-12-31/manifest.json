@@ -1,0 +1,200 @@
+{
+  "js/answers-and-progress.js": {
+    "mtime": 1798725975.9760377,
+    "seen": 1798726566.571101,
+    "ast_hash": "649250867df31819abbd4e56bc74d56b",
+    "semantic_hash": ""
+  },
+  "js/dom.js": {
+    "mtime": 1798546354.280181,
+    "seen": 1798726566.5711029,
+    "ast_hash": "e34efee0570c57c2fb00808c79b309a8",
+    "semantic_hash": "e34efee0570c57c2fb00808c79b309a8"
+  },
+  "js/matching.js": {
+    "mtime": 1792763469.165063,
+    "seen": 1792799089.370452,
+    "ast_hash": "ab630334bf760f2a95ee59e9149abaa2",
+    "semantic_hash": "ab630334bf760f2a95ee59e9149abaa2"
+  },
+  "js/multiple-choice.js": {
+    "mtime": 1792763469.1805217,
+    "seen": 1792799089.370453,
+    "ast_hash": "e4e51f1b986dfbb4304ba12fd68671f4",
+    "semantic_hash": "e4e51f1b986dfbb4304ba12fd68671f4"
+  },
+  "js/practice.js": {
+    "mtime": 1792763469.1721354,
+    "seen": 1792799089.370454,
+    "ast_hash": "b58f5eb7e4073f8c99720162847dfa59",
+    "semantic_hash": "b58f5eb7e4073f8c99720162847dfa59"
+  },
+  "js/setup.js": {
+    "mtime": 1798725975.9764967,
+    "seen": 1798726566.571108,
+    "ast_hash": "28a11b212f6733be4f68e72aaf5137eb",
+    "semantic_hash": ""
+  },
+  "js/spaced-repetition.js": {
+    "mtime": 1798725975.9768162,
+    "seen": 1798726566.571109,
+    "ast_hash": "c951efb58086aea0638cc23bbd773edf",
+    "semantic_hash": ""
+  },
+  "js/state.js": {
+    "mtime": 1798725975.9773116,
+    "seen": 1798726566.5711098,
+    "ast_hash": "d1e3ae1f85bfdb19c565f59e846ce4da",
+    "semantic_hash": ""
+  },
+  "js/vocabulary-api.js": {
+    "mtime": 1792758084.5888593,
+    "seen": 1792799089.3704572,
+    "ast_hash": "9bb435dc8ec89837518a9bfa2545e6a0",
+    "semantic_hash": "9bb435dc8ec89837518a9bfa2545e6a0"
+  },
+  "tests/functionality.test.cjs": {
+    "mtime": 1798725975.9779592,
+    "seen": 1798726566.571112,
+    "ast_hash": "f1847fe898c245c7da7f09f48e684ea6",
+    "semantic_hash": ""
+  },
+  "words.js": {
+    "mtime": 1798546018.5080733,
+    "seen": 1798546025.052458,
+    "ast_hash": "c621715dac540587e0ac6d77094cdf41",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798726303.8589995,
+    "seen": 1798726566.571125,
+    "ast_hash": "cef2c7f36a0a82e708ad9c489664cf49",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1798725975.9754052,
+    "seen": 1798726566.571129,
+    "ast_hash": "58ddc4f1dec8209fc43b920516dfca47",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796739982.521612,
+    "seen": 1797265222.717772,
+    "ast_hash": "a559d39974b1928c78bed2dddc5794a3",
+    "semantic_hash": ""
+  },
+  "graphify-out/memory/query_20261024_202921_2a34b43d_how_should_deutschstudieren_s_architecture_and_gra.md": {
+    "mtime": 1792873761.8469274,
+    "seen": 1792874328.584117,
+    "ast_hash": "fd37fbb26211fc24f2850278f0f003f4",
+    "semantic_hash": ""
+  },
+  "ROADMAP.md": {
+    "mtime": 1798726303.859692,
+    "seen": 1798726566.571126,
+    "ast_hash": "5cf00f4e79b45b41a9074f4029be88be",
+    "semantic_hash": ""
+  },
+  "assets/preview.png": {
+    "mtime": 1795078833.5783396,
+    "seen": 1795079034.097377,
+    "ast_hash": "8c7521e1a54e3dc9ddbf01cab8e8b873",
+    "semantic_hash": ""
+  },
+  ".impeccable/config.json": {
+    "mtime": 1795076738.873914,
+    "seen": 1795079034.097358,
+    "ast_hash": "81a8a18969423437331ae3a684f19614",
+    "semantic_hash": ""
+  },
+  "assets/og-card.html": {
+    "mtime": 1796202491.1581864,
+    "seen": 1796202894.279267,
+    "ast_hash": "b9736862b3b9d049deee29bf20293dbc",
+    "semantic_hash": ""
+  },
+  "assets/apple-touch-icon.png": {
+    "mtime": 1796202390.7305045,
+    "seen": 1796202894.2792692,
+    "ast_hash": "e324c047e86e4142d8c750bbbff39974",
+    "semantic_hash": ""
+  },
+  "assets/favicon-32.png": {
+    "mtime": 1796202390.7312741,
+    "seen": 1796202894.27927,
+    "ast_hash": "ed309378df3122168330e163fe086928",
+    "semantic_hash": ""
+  },
+  "assets/icon.svg": {
+    "mtime": 1796202390.7315402,
+    "seen": 1796202894.279271,
+    "ast_hash": "b073fe503b8107009a6e6939cb375b7b",
+    "semantic_hash": ""
+  },
+  "assets/og-image.png": {
+    "mtime": 1796202491.1613994,
+    "seen": 1796202894.2792718,
+    "ast_hash": "e20cf774c285de5131040b92818dd442",
+    "semantic_hash": ""
+  },
+  ".github/workflows/checks.yml": {
+    "mtime": 1798546483.7584748,
+    "seen": 1798726566.571093,
+    "ast_hash": "aa1c5cdb2c135e1731ba87b5018a2b4d",
+    "semantic_hash": ""
+  },
+  "tests/quick.sh": {
+    "mtime": 1798546483.764948,
+    "seen": 1798726566.571118,
+    "ast_hash": "216a162bc31d7f684e1b2d016d7bbd14",
+    "semantic_hash": ""
+  },
+  "tests/helpers.cjs": {
+    "mtime": 1798726303.8600855,
+    "seen": 1798726566.571114,
+    "ast_hash": "1bffcfb1402c77d355386e5528f23d06",
+    "semantic_hash": ""
+  },
+  "tests/matching.test.cjs": {
+    "mtime": 1798726303.860405,
+    "seen": 1798726566.571115,
+    "ast_hash": "e0ec80c6192e4e9803545c0197aabf4f",
+    "semantic_hash": ""
+  },
+  "tests/multiple-choice.test.cjs": {
+    "mtime": 1798726303.8611398,
+    "seen": 1798726566.571116,
+    "ast_hash": "acd4c560858fe7e6aa0e1c85593d8df2",
+    "semantic_hash": ""
+  },
+  "tests/practice.test.cjs": {
+    "mtime": 1798726303.8613925,
+    "seen": 1798726566.5711172,
+    "ast_hash": "d06a535085ffe322b4e626a2c16fbfb2",
+    "semantic_hash": ""
+  },
+  "tests/setup-and-state.test.cjs": {
+    "mtime": 1798726303.8615956,
+    "seen": 1798726566.571119,
+    "ast_hash": "b51df43dc2218adb98a52e0d35ec4448",
+    "semantic_hash": ""
+  },
+  "tests/spaced-repetition.test.cjs": {
+    "mtime": 1798726303.861809,
+    "seen": 1798726566.57112,
+    "ast_hash": "285d665098179488cf89ef819e4e4d86",
+    "semantic_hash": ""
+  },
+  "tests/vocabulary-api.test.cjs": {
+    "mtime": 1798726303.8620453,
+    "seen": 1798726566.57112,
+    "ast_hash": "88975db2c402c4f20a55269ceb7e9515",
+    "semantic_hash": ""
+  },
+  "tests/word-list.test.cjs": {
+    "mtime": 1798726303.8622744,
+    "seen": 1798726566.571121,
+    "ast_hash": "91efd3d97b60252258d8e706892ad61c",
+    "semantic_hash": ""
+  }
+}
