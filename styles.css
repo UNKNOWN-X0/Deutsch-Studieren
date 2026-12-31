@@ -823,3 +823,12 @@ select:focus {
   color: #ffce00;
   text-align: center;
 }
+
+.mc-options.articles {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

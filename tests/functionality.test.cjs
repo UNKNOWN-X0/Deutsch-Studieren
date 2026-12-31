@@ -41,7 +41,7 @@ function startPractice(storage) {
     clearTimeout() {},
     confirm: () => true,
   });
-  for (const f of ["state", "dom", "setup", "spaced-repetition", "vocabulary-api", "practice", "answers-and-progress"])
+  for (const f of ["state", "dom", "setup", "spaced-repetition", "vocabulary-api", "answers", "practice", "answers-and-progress"])
     vm.runInContext(fs.readFileSync(base + "js/" + f + ".js", "utf8"), c);
   els["category-select"].value = "Home";
   els["direction-select"].value = "de-to-en";
@@ -154,7 +154,7 @@ function de() {
     init() {},
   };
   vm.createContext(c);
-  for (const f of ["state", "matching", "answers-and-progress"])
+  for (const f of ["state", "answers", "matching", "answers-and-progress"])
     vm.runInContext(fs.readFileSync(base + "js/" + f + ".js", "utf8"), c);
   return { c, timers, els };
 }

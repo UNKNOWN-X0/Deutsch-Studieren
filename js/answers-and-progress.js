@@ -2,51 +2,34 @@ function handleSubmit() {
   if (!current || answerLocked) return;
   answerLocked = true;
   submitBtn.disabled = true;
-  const user = answerInput.value.trim().toLowerCase();
-
-  let correctAnswers = [];
-  if (direction === "de-to-en") {
-    correctAnswers.push(current.word_en);
-    if (current.word_en_plural)
-      correctAnswers.push(current.word_en_plural);
-  } else {
-    correctAnswers.push(current.word_de);
-    if (current.forms && current.forms.plural)
-      correctAnswers.push(current.forms.plural);
-  }
-
-  // Numbers can be answered in digits too; the feedback still shows the word.
-  if (typeof current.value === "number") correctAnswers.push(String(current.value));
-
-  correctAnswers = [
-    ...new Set(
-      correctAnswers.flatMap((answer) =>
-        [answer, ...answer.split("/")]
-          .map((part) => part.trim())
-          .filter(Boolean),
-      ),
-    ),
-  ];
+  const typed = answerInput.value.trim();
+  const answer = findAnswer(typed, current, direction);
+  const expected = answersOf(current, direction);
+  const others = otherAnswers(current, direction, answer ? [answer] : expected);
+  const also = others.length ? ` (also: ${others.join(", ")})` : "";
+  let readingTime = 2500;
 
   totalCount++;
 
-  // Compare in lower case; the feedback keeps the real spelling
-  if (correctAnswers.some((answer) => answer.toLowerCase() === user)) {
+  if (answer) {
     correctCount++;
     streakCount++;
-    feedbackEl.textContent = "🎉 Correct!";
+    // Show the full form when the typed one left something out, such as the article
+    if (typed === answer && !also) {
+      feedbackEl.textContent = "🎉 Correct!";
+      readingTime = 1500;
+    } else feedbackEl.textContent = `🎉 Correct! ${answer}${also}`;
     feedbackEl.className = "correct";
     updateSRS(current, true);
   } else {
     streakCount = 0;
-    const correctDisplay = correctAnswers.join(" or ");
-    feedbackEl.textContent = `❌ Incorrect. Correct answer: ${correctDisplay}`;
+    feedbackEl.textContent = `❌ Incorrect. Correct answer: ${[...new Set(expected)].join(" or ")}${also}`;
     feedbackEl.className = "incorrect";
     updateSRS(current, false);
   }
 
   updateStats();
-  answerTimer = setTimeout(newWord, 1500);
+  answerTimer = setTimeout(newWord, readingTime);
 }
 
 function updateProgressDisplay() {

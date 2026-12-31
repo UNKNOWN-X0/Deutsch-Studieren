@@ -22,15 +22,7 @@ Every issue has a type (`bug`, `enhancement` or `documentation`), one or two `ar
 
 ## Now
 
-**Umlauts without German keys** (stated 2026-11-19, [#8](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/8)). `tuer` and `strasse` should count, as German typists write them. *Done when* typed answers using ae, oe, ue, or ss are accepted, the real spelling is shown, and a test covers it.
-
 ## Next
-
-**How articles count for nouns** (stated 2026-11-19, [#9](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/9)). The noun alone will count, with the article shown in the feedback, and a separate der/die/das mode will practise genders.
-
-**Several meanings per word** (stated 2026-12-02, [#18](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/18)). *wie* is as/like/how; only one is accepted, and multiple choice can show two right options. *Done when* every listed meaning counts and no mode shows two right or identical options.
-
-**English answers without "to" and notes** (stated 2026-12-02, [#19](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/19)). `surf` should count for *surfen* ("to surf"), and `teacher` for *der Lehrer* ("teacher (male)"). *Done when* both are accepted and tested.
 
 **Matching counts** (stated 2026-12-02, [#21](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/21)). Matching never updates the score or spaced repetition. *Done when* it does, with tests.
 

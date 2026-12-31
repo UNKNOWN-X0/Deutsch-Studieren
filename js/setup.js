@@ -15,6 +15,8 @@ function init() {
 
   modeSelect.addEventListener("change", () => {
     practiceMode = modeSelect.value;
+    // Genders are only asked one way round
+    directionSelect.disabled = practiceMode === "gender";
   });
   sourceSelect.addEventListener("change", () => {
     sourceType = sourceSelect.value;

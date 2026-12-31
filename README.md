@@ -15,7 +15,8 @@ A browser-based German vocabulary trainer with typed answers, multiple choice, m
 ## Features
 
 - **Two directions:** practice German-to-English or English-to-German.
-- **Three modes:** typed answers, multiple choice, or matching pairs.
+- **Four modes:** typed answers, multiple choice, der/die/das, or matching pairs.
+- **Fair answers:** every listed meaning counts. You can leave out the article, "to" and notes in brackets, and type `tuer` for *Tür*; the feedback shows the full form.
 - **Two vocabulary sources:** the bundled word list, or topic-based words fetched online.
 - **Progress tracking:** correct answers, practice streaks, and progress per word.
 - **Spaced repetition:** words you miss come back more often.
@@ -69,6 +70,7 @@ words.js                                    Bundled German vocabulary
 js/state.js, js/dom.js                      Shared state and DOM references
 js/setup.js                                 Initialization and event wiring
 js/practice.js, js/answers-and-progress.js  Practice flow, scoring, and progress
+js/answers.js                               What counts as a right answer
 js/multiple-choice.js, js/matching.js       Practice mode behavior
 js/spaced-repetition.js                     Word weights and local progress storage
 js/vocabulary-api.js                        Topic search and translation requests
