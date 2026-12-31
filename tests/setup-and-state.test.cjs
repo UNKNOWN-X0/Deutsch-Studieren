@@ -67,16 +67,33 @@ test("reset clears saved progress and updates the progress view after confirmati
   assert.match(page.visibleText(), /der Hund/);
 });
 
-test("empty-topic guidance and reset confirmation are visible in their views",
-  { todo: "#17 setup and reset messages live inside the hidden practice section" }, async () => {
-    const page = createPage({ words: [dog] });
-    page.select("source-select", "online");
-    await page.start();
-    const setupMessageVisible = /type a topic/i.test(page.visibleText());
+test("empty-topic guidance and reset confirmation are visible in their views", async () => {
+  const page = createPage({ words: [dog] });
+  page.select("source-select", "online");
+  await page.start();
+  const setupMessageVisible = /type a topic/i.test(page.visibleText());
 
-    page.el("show-progress-btn").click();
-    page.el("reset-progress-btn").click();
-    const resetMessageVisible = /progress reset successfully/i.test(page.visibleText());
-    assert.deepEqual({ setupMessageVisible, resetMessageVisible },
-      { setupMessageVisible: true, resetMessageVisible: true });
-  });
+  page.el("show-progress-btn").click();
+  page.el("reset-progress-btn").click();
+  const resetMessageVisible = /progress reset successfully/i.test(page.visibleText());
+  assert.deepEqual({ setupMessageVisible, resetMessageVisible },
+    { setupMessageVisible: true, resetMessageVisible: true });
+});
+
+test("a failed start ends the old session and shows why", async () => {
+  const page = createPage({ words: [dog] });
+  await page.start();
+  assert.match(page.visibleText(), /der Hund/);
+  page.select("source-select", "online");
+  await page.start();
+  assert.match(page.visibleText(), /type a topic/i);
+  assert.doesNotMatch(page.visibleText(), /der Hund/);
+  page.el("show-progress-btn").click();
+  page.el("hide-progress-btn").click();
+  assert.doesNotMatch(page.visibleText(), /der Hund/);
+
+  page.select("source-select", "local");
+  await page.start();
+  assert.doesNotMatch(page.visibleText(), /type a topic/i);
+  assert.match(page.visibleText(), /der Hund/);
+});

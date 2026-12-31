@@ -603,18 +603,6 @@ select:focus {
   }
 }
 
-/* Context Example Styles */
-.context-example {
-  background: rgba(255, 206, 0, 0.1);
-  border-left: 4px solid rgba(255, 206, 0, 0.6);
-  padding: 15px 20px;
-  margin: 20px 0;
-  border-radius: 10px;
-  font-size: 1em;
-  color: #ccc;
-  font-style: italic;
-}
-
 /* Online Status Indicator */
 .online-status {
   margin-top: 15px;
@@ -775,23 +763,6 @@ select:focus {
   display: none;
 }
 
-/* Context Example Display */
-.context-example {
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 4px solid rgba(255, 206, 0, 0.5);
-  border-radius: 8px;
-  padding: 12px 15px;
-  margin: 15px 0;
-  font-style: italic;
-  color: #ddd;
-  font-size: 0.9em;
-  animation: fadeIn 0.4s ease;
-}
-
-.context-example.hidden {
-  display: none;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -843,4 +814,11 @@ select:focus {
 /* Keep the idle online indicator hidden despite its flex layout. */
 .online-status.hidden {
   display: none;
+}
+
+/* Short messages about saved progress; they take no space while empty. */
+.notice:not(:empty) {
+  margin: 15px 0;
+  color: #ffce00;
+  text-align: center;
 }

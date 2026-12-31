@@ -24,14 +24,6 @@ Every issue has a type (`bug`, `enhancement` or `documentation`), one or two `ar
 
 **Umlauts without German keys** (stated 2026-11-19, [#8](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/8)). `tuer` and `strasse` should count, as German typists write them. *Done when* typed answers using ae, oe, ue, or ss are accepted, the real spelling is shown, and a test covers it.
 
-**Hidden messages** (stated 2026-12-02, [#17](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/17)). The empty-topic and reset messages are written into a hidden section, and a failed start leaves a stale question. *Done when* each message is visible and a failed start ends the old session.
-
-**German capitals in feedback** (stated 2026-12-02, [#20](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/20)). Corrections print *die straße*. *Done when* feedback keeps the real spelling, with a test.
-
-**Example sentences claim** (stated 2026-12-02, [#25](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/25)). No word has one, so the code is dead. *Done when* the code and README line are gone and the idea sits under Later.
-
-**Tests for every script** (stated 2026-12-31, [#34](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/34)). Setup, multiple choice, spaced repetition, online search and the word list have no tests, and nothing plays the app in a browser. *Done when* `tests/quick.sh` covers them and a browser suite passes in Chromium and WebKit.
-
 ## Next
 
 **How articles count for nouns** (stated 2026-11-19, [#9](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/9)). The noun alone will count, with the article shown in the feedback, and a separate der/die/das mode will practise genders.
@@ -53,6 +45,8 @@ Every issue has a type (`bug`, `enhancement` or `documentation`), one or two `ar
 **One online load at a time** (stated 2026-12-02, [#24](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/24)). Start can run twice while online words load. *Done when* a double click sends one request.
 
 **Design check findings** (stated 2026-12-02, [#26](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/26)). Header contrast, looping motion without a reduced-motion switch, side-stripe boxes and glow. *Done when* the design check is clean for `index.html`.
+
+**Example sentences.** Show one with a word. *Done when* the sentences are real and checked, and a test proves each contains its word.
 
 ## Not planned
 

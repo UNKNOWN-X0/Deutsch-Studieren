@@ -6,7 +6,7 @@
     <title>Deutsch Studieren</title>
     <meta
       name="description"
-      content="Free German vocabulary trainer: 1,663 words in 21 categories, typed answers, multiple choice, and matching pairs, with spaced repetition. No account."
+      content="Free German vocabulary trainer: 1,662 words in 21 categories, typed answers, multiple choice, and matching pairs, with spaced repetition. No account."
     />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Deutsch Studieren: learn German words in your browser" />
     <meta
       property="og:description"
-      content="1,663 words in 21 categories. Type, pick, or match, both directions. Missed words come back more often. No account."
+      content="1,662 words in 21 categories. Type, pick, or match, both directions. Missed words come back more often. No account."
     />
     <meta property="og:url" content="https://unknown-x0.github.io/Deutsch-Studieren/" />
     <meta property="og:image" content="https://unknown-x0.github.io/Deutsch-Studieren/assets/og-image.png" />
@@ -52,7 +52,7 @@
         <div class="control-group">
           <label for="source-select">📖 Vocabulary Source</label>
           <select id="source-select">
-            <option value="local">📚 Local Database (1,663 words)</option>
+            <option value="local">📚 Local Database (1,662 words)</option>
             <option value="online">🌐 Online (Any Topic)</option>
           </select>
         </div>
@@ -96,9 +96,9 @@
         <button id="show-progress-btn" class="secondary-btn">
           📊 View Progress
         </button>
-        <div id="progress-notice" role="status"></div>
+        <div id="progress-notice" class="notice" role="status"></div>
 
-        <div class="online-status hidden" id="online-status">
+        <div class="online-status hidden" id="online-status" role="status">
           <span class="status-indicator"></span>
           <span class="status-text">Fetching online vocabulary...</span>
         </div>
@@ -135,7 +135,6 @@
         <!-- Input Mode -->
         <div id="input-mode" class="mode-section">
           <div id="prompt"></div>
-          <div id="context-example" class="context-example"></div>
           <input
             id="answer-input"
             placeholder="Type your answer here..."
@@ -147,7 +146,6 @@
         <!-- Multiple Choice Mode -->
         <div id="multiple-choice-mode" class="mode-section hidden">
           <div id="mc-prompt"></div>
-          <div id="mc-context-example" class="context-example"></div>
           <div id="mc-options" class="mc-options"></div>
         </div>
 
@@ -165,6 +163,7 @@
       <section class="progress-section hidden" id="progress-section">
         <h2>📊 Your Progress</h2>
         <div id="progress-stats"></div>
+        <p id="reset-message" class="notice" role="status"></p>
         <button id="reset-progress-btn">🔄 Reset Progress</button>
         <button id="hide-progress-btn" class="secondary-btn">
           ← Back to Practice

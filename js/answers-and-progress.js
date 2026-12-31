@@ -6,13 +6,13 @@ function handleSubmit() {
 
   let correctAnswers = [];
   if (direction === "de-to-en") {
-    correctAnswers.push(current.word_en.toLowerCase());
+    correctAnswers.push(current.word_en);
     if (current.word_en_plural)
-      correctAnswers.push(current.word_en_plural.toLowerCase());
+      correctAnswers.push(current.word_en_plural);
   } else {
-    correctAnswers.push(current.word_de.toLowerCase());
+    correctAnswers.push(current.word_de);
     if (current.forms && current.forms.plural)
-      correctAnswers.push(current.forms.plural.toLowerCase());
+      correctAnswers.push(current.forms.plural);
   }
 
   // Numbers can be answered in digits too; the feedback still shows the word.
@@ -30,7 +30,8 @@ function handleSubmit() {
 
   totalCount++;
 
-  if (correctAnswers.includes(user)) {
+  // Compare in lower case; the feedback keeps the real spelling
+  if (correctAnswers.some((answer) => answer.toLowerCase() === user)) {
     correctCount++;
     streakCount++;
     feedbackEl.textContent = "🎉 Correct!";
@@ -85,8 +86,7 @@ function resetProgress() {
     progressNotice.textContent = "";
     srsData = {};
     updateProgressDisplay();
-    feedbackEl.textContent = "Progress reset successfully!";
-    feedbackEl.className = "correct";
+    resetMessageEl.textContent = "Progress reset successfully!";
   }
 }
 

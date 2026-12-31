@@ -26,6 +26,5 @@ const multipleChoiceModeSection = document.getElementById(
 );
 const matchingModeSection = document.getElementById("matching-mode");
 const srsInfoEl = document.getElementById("srs-info");
-const contextExampleEl = document.getElementById("context-example");
-const mcContextExampleEl = document.getElementById("mc-context-example");
 
+const resetMessageEl = document.getElementById("reset-message");

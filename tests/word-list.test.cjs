@@ -25,8 +25,6 @@ test("every bundled entry has the required text and valid plural and optional fi
       "forms.plural": plural(entry.forms?.plural),
       word_en_plural: plural(entry.word_en_plural),
       value: !("value" in entry) || Number.isFinite(entry.value),
-      example_de: !("example_de" in entry) || text(entry.example_de),
-      example_en: !("example_en" in entry) || text(entry.example_en),
     };
     for (const [field, valid] of Object.entries(fields)) {
       if (!valid) invalid.push(`entry ${index + 1} (${label(entry)}): ${field}`);
@@ -62,16 +60,6 @@ function duplicates() {
 }
 
 const describeDuplicate = ({ name, count }) => `${name} (${count} copies)`;
-const knownDuplicate = entryKey({
-  word_de: "es", word_en: "it", category: "pronouns", forms: { plural: null }, word_en_plural: "it",
+test("the bundled list has no exact duplicates", () => {
+  assert.deepEqual(duplicates().map(describeDuplicate), []);
 });
-
-test("the bundled list has no additional exact duplicates", () => {
-  const unexpected = duplicates().filter(({ key, count }) => key !== knownDuplicate || count !== 2);
-  assert.deepEqual(unexpected.map(describeDuplicate), []);
-});
-
-test("the bundled list has no exact duplicates",
-  { todo: "words.js duplicate entry: pronouns: es → it (2 copies)" }, () => {
-    assert.deepEqual(duplicates().map(describeDuplicate), []);
-  });

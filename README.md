@@ -19,7 +19,6 @@ A browser-based German vocabulary trainer with typed answers, multiple choice, m
 - **Two vocabulary sources:** the bundled word list, or topic-based words fetched online.
 - **Progress tracking:** correct answers, practice streaks, and progress per word.
 - **Spaced repetition:** words you miss come back more often.
-- **Example sentences:** shown when the bundled vocabulary has one.
 
 ## Getting started
 
@@ -66,7 +65,7 @@ The Checks workflow runs the same script on every pull request and push to `main
 
 ```text
 index.html, styles.css                      Page structure and visual styling
-words.js                                    Bundled German vocabulary and examples
+words.js                                    Bundled German vocabulary
 js/state.js, js/dom.js                      Shared state and DOM references
 js/setup.js                                 Initialization and event wiring
 js/practice.js, js/answers-and-progress.js  Practice flow, scoring, and progress
