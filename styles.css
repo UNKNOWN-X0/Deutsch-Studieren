@@ -823,3 +823,25 @@ select:focus {
   color: #ffce00;
   text-align: center;
 }
+
+.mc-options.articles {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The question and options keep German capitals and stay easy to read. */
+#mc-prompt {
+  margin: 25px 0;
+  font-size: 2em;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.mc-option {
+  text-transform: none;
+  letter-spacing: normal;
+}

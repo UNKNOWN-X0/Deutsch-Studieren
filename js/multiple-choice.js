@@ -13,15 +13,28 @@ function setupMultipleChoiceQuestion() {
     direction === "de-to-en" ? current.word_en : current.word_de;
   const options = generateMultipleChoiceOptions(correctAnswer, direction);
 
+  showOptions(options, correctAnswer);
+}
+
+function setupGenderQuestion() {
+  const article = genderArticle(current);
+  document.getElementById("mc-prompt").textContent =
+    `${current.word_de.replace(ARTICLE, "")} (${current.word_en})`;
+  showOptions(["der", "die", "das"], article, current.word_de);
+}
+
+// shown is the answer as the feedback prints it
+function showOptions(options, correctAnswer, shown = correctAnswer) {
   const optionsContainer = document.getElementById("mc-options");
   optionsContainer.innerHTML = "";
+  optionsContainer.className = practiceMode === "gender" ? "mc-options articles" : "mc-options";
 
   options.forEach((option) => {
     const btn = document.createElement("button");
     btn.className = "mc-option";
     btn.textContent = option;
     btn.addEventListener("click", () =>
-      handleMultipleChoiceAnswer(option, correctAnswer),
+      handleMultipleChoiceAnswer(option, correctAnswer, shown),
     );
     optionsContainer.appendChild(btn);
   });
@@ -29,11 +42,9 @@ function setupMultipleChoiceQuestion() {
 
 function generateMultipleChoiceOptions(correctAnswer, dir) {
   const options = [correctAnswer];
+  const alsoRight = rightOptionCheck(current, dir);
   const wrongAnswers = filtered
-    .filter((w) => {
-      const answer = dir === "de-to-en" ? w.word_en : w.word_de;
-      return answer !== correctAnswer && answer !== null;
-    })
+    .filter((w) => w.word_en && w.word_de && !alsoRight(w))
     .map((w) => (dir === "de-to-en" ? w.word_en : w.word_de))
     .filter((v, i, a) => a.indexOf(v) === i)
     .sort(() => Math.random() - 0.5)
@@ -43,7 +54,7 @@ function generateMultipleChoiceOptions(correctAnswer, dir) {
   return options.sort(() => Math.random() - 0.5);
 }
 
-function handleMultipleChoiceAnswer(selected, correct) {
+function handleMultipleChoiceAnswer(selected, correct, shown = correct) {
   if (!current || answerLocked) return;
   answerLocked = true;
   totalCount++;
@@ -52,12 +63,12 @@ function handleMultipleChoiceAnswer(selected, correct) {
   if (isCorrect) {
     correctCount++;
     streakCount++;
-    feedbackEl.textContent = "🎉 Correct!";
+    feedbackEl.textContent = shown === correct ? "🎉 Correct!" : `🎉 Correct! ${shown}`;
     feedbackEl.className = "correct";
     updateSRS(current, true);
   } else {
     streakCount = 0;
-    feedbackEl.textContent = `❌ Incorrect. Correct answer: ${correct}`;
+    feedbackEl.textContent = `❌ Incorrect. Correct answer: ${shown}`;
     feedbackEl.className = "incorrect";
     updateSRS(current, false);
   }

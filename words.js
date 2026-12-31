@@ -493,6 +493,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Männer",
+    is_plural: true,
     forms: { plural: null },
     word_en: "men",
     word_en_plural: null,
@@ -1123,6 +1124,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Menschen",
+    is_plural: true,
     forms: { plural: null },
     word_en: "people",
     word_en_plural: null,
@@ -1739,6 +1741,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Kinder",
+    is_plural: true,
     forms: { plural: null },
     word_en: "children",
     word_en_plural: null,
@@ -1865,6 +1868,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Füße",
+    is_plural: true,
     forms: { plural: null },
     word_en: "feet",
     word_en_plural: null,
@@ -4163,6 +4167,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Kosten",
+    is_plural: true,
     forms: { plural: null },
     word_en: "cost",
     word_en_plural: null,
@@ -4760,6 +4765,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Nudeln",
+    is_plural: true,
     forms: { plural: null },
     word_en: "pasta",
     word_en_plural: "pasta",
@@ -5026,6 +5032,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Pommes frites",
+    is_plural: true,
     forms: { plural: null },
     word_en: "french fries",
     word_en_plural: "french fries",
@@ -5436,6 +5443,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Schuhe",
+    is_plural: true,
     forms: { plural: "die Schuhe" },
     word_en: "shoes",
     word_en_plural: "shoes",
@@ -5492,6 +5500,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Socken",
+    is_plural: true,
     forms: { plural: null },
     word_en: "socks",
     word_en_plural: "socks",
@@ -5520,6 +5529,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Handschuhe",
+    is_plural: true,
     forms: { plural: null },
     word_en: "gloves",
     word_en_plural: "gloves",
@@ -5527,6 +5537,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Stiefel",
+    is_plural: true,
     forms: { plural: null },
     word_en: "boots",
     word_en_plural: "boots",
@@ -5562,6 +5573,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Shorts",
+    is_plural: true,
     forms: { plural: null },
     word_en: "shorts",
     word_en_plural: "shorts",
@@ -5590,6 +5602,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Flip-Flops",
+    is_plural: true,
     forms: { plural: null },
     word_en: "flip-flops",
     word_en_plural: "flip-flops",
@@ -5597,6 +5610,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Sportschuhe",
+    is_plural: true,
     forms: { plural: null },
     word_en: "sneakers",
     word_en_plural: "sneakers",
@@ -5604,6 +5618,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Hausschuhe",
+    is_plural: true,
     forms: { plural: null },
     word_en: "slippers",
     word_en_plural: "slippers",
@@ -5667,6 +5682,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Ohrringe",
+    is_plural: true,
     forms: { plural: null },
     word_en: "earrings",
     word_en_plural: "earrings",
@@ -5737,6 +5753,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Badeschuhe",
+    is_plural: true,
     forms: { plural: null },
     word_en: "water shoes",
     word_en_plural: "water shoes",
@@ -5744,6 +5761,7 @@ window.GERMAN_WORDS = [
   },
   {
     word_de: "die Leggings",
+    is_plural: true,
     forms: { plural: null },
     word_en: "leggings",
     word_en_plural: "leggings",

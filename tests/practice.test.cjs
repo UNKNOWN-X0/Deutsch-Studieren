@@ -47,58 +47,55 @@ test("a one-word category can ask the same word again", async () => {
   assert.equal(page.el("total-count").textContent, "2");
 });
 
-test("typed German accepts ae, oe, ue and ss spellings",
-  { todo: "#8 ASCII spellings of umlauts and ß are rejected" }, async () => {
-    const cases = [
-      [word("der Käse", "cheese"), "der Kaese"],
-      [word("schön", "beautiful"), "schoen"],
-      [word("die Tür", "door"), "die Tuer"],
-      [word("die Straße", "street"), "die Strasse"],
-    ];
-    const rejected = [];
-    for (const [entry, answer] of cases) {
-      const page = createPage({ words: [entry] });
-      page.select("direction-select", "en-to-de");
-      await page.start();
-      page.answer(answer);
-      if (page.el("correct-count").textContent !== "1") rejected.push(answer);
-    }
-    assert.deepEqual(rejected, []);
-  });
-
-test("every meaning listed for the same German word counts as a correct answer",
-  { todo: "#18 a prompt only accepts the translation on the selected row" }, async () => {
-    const words = [word("wie", "as"), word("wie", "like"), word("wie", "how"), cat];
-    const rejected = [];
-    for (const answer of ["as", "like", "how"]) {
-      const page = createPage({ words });
-      await page.start();
-      assert.equal(page.el("prompt").textContent, "wie");
-      page.answer(answer);
-      if (page.el("correct-count").textContent !== "1") rejected.push(answer);
-    }
-    const page = createPage({ words });
-    page.select("mode-select", "multiple-choice");
+test("typed German accepts ae, oe, ue and ss spellings", async () => {
+  const cases = [
+    [word("der Käse", "cheese"), "der Kaese"],
+    [word("schön", "beautiful"), "schoen"],
+    [word("die Tür", "door"), "die Tuer"],
+    [word("die Straße", "street"), "die Strasse"],
+  ];
+  const rejected = [];
+  for (const [entry, answer] of cases) {
+    const page = createPage({ words: [entry] });
+    page.select("direction-select", "en-to-de");
     await page.start();
-    const meanings = page.el("mc-options").children
-      .map((option) => option.textContent).filter((option) => ["as", "like", "how"].includes(option));
-    assert.deepEqual({ rejected, correctOptions: meanings.length }, { rejected: [], correctOptions: 1 });
-  });
+    page.answer(answer);
+    if (page.el("correct-count").textContent !== "1") rejected.push(answer);
+  }
+  assert.deepEqual(rejected, []);
+});
 
-test("English answers can omit infinitive markers and bracketed notes",
-  { todo: "#19 English answers require 'to' and parenthetical notes" }, async () => {
-    const rejected = [];
-    for (const [entry, answer] of [
-      [word("surfen", "to surf"), "surf"],
-      [word("der Lehrer", "teacher (male)"), "teacher"],
-    ]) {
-      const page = createPage({ words: [entry] });
-      await page.start();
-      page.answer(answer);
-      if (page.el("correct-count").textContent !== "1") rejected.push(answer);
-    }
-    assert.deepEqual(rejected, []);
-  });
+test("every meaning listed for the same German word counts as a correct answer", async () => {
+  const words = [word("wie", "as"), word("wie", "like"), word("wie", "how"), cat];
+  const rejected = [];
+  for (const answer of ["as", "like", "how"]) {
+    const page = createPage({ words });
+    await page.start();
+    assert.equal(page.el("prompt").textContent, "wie");
+    page.answer(answer);
+    if (page.el("correct-count").textContent !== "1") rejected.push(answer);
+  }
+  const page = createPage({ words });
+  page.select("mode-select", "multiple-choice");
+  await page.start();
+  const meanings = page.el("mc-options").children
+    .map((option) => option.textContent).filter((option) => ["as", "like", "how"].includes(option));
+  assert.deepEqual({ rejected, correctOptions: meanings.length }, { rejected: [], correctOptions: 1 });
+});
+
+test("English answers can omit infinitive markers and bracketed notes", async () => {
+  const rejected = [];
+  for (const [entry, answer] of [
+    [word("surfen", "to surf"), "surf"],
+    [word("der Lehrer", "teacher (male)"), "teacher"],
+  ]) {
+    const page = createPage({ words: [entry] });
+    await page.start();
+    page.answer(answer);
+    if (page.el("correct-count").textContent !== "1") rejected.push(answer);
+  }
+  assert.deepEqual(rejected, []);
+});
 
 test("wrong German answers show the original capitalization of nouns", async () => {
   const page = createPage({ words: [word("die Straße", "street")] });

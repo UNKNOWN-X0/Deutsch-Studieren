@@ -31,9 +31,17 @@ async function handleStart() {
     filtered = vocab.filter((w) => w.category.toLowerCase() === category);
   }
 
+  const loaded = filtered.length;
+  if (practiceMode === "gender") filtered = filtered.filter(genderArticle);
+
   if (!filtered.length) {
+    if (loaded)
+      showOnlineStatus(
+        false,
+        `No nouns with der, die or das here. Try a different ${sourceType === "online" ? "topic" : "category"}.`,
+      );
     // An online load has already said why it found nothing
-    if (sourceType !== "online")
+    else if (sourceType !== "online")
       showOnlineStatus(false, "No words found! Try a different category.");
     return;
   }
@@ -64,7 +72,7 @@ function showModeSection(mode) {
   matchingModeSection.classList.add("hidden");
 
   if (mode === "input") inputModeSection.classList.remove("hidden");
-  else if (mode === "multiple-choice")
+  else if (mode === "multiple-choice" || mode === "gender")
     multipleChoiceModeSection.classList.remove("hidden");
   else if (mode === "matching") matchingModeSection.classList.remove("hidden");
 }
@@ -79,6 +87,7 @@ function newWord() {
 
   if (practiceMode === "input") setupInputQuestion();
   else if (practiceMode === "multiple-choice") setupMultipleChoiceQuestion();
+  else if (practiceMode === "gender") setupGenderQuestion();
 
   answerInput.value = "";
   answerInput.focus();

@@ -6,16 +6,22 @@ function setupMatchingGame() {
   grid.innerHTML = "";
   matchedCount = 0;
 
-  const available = [
-    ...new Map(
-      filtered.filter((w) => w.word_en && w.word_de).map((w) => [w.word_de, w]),
-    ).values(),
-  ];
+  const available = filtered.filter((w) => w.word_en && w.word_de);
   for (let i = available.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [available[i], available[j]] = [available[j], available[i]];
   }
-  const pairs = available.slice(0, 8);
+  // Every card must have exactly one right partner on the table
+  const pairs = [];
+  for (const word of available) {
+    if (pairs.length === 8) break;
+    const clash = pairs.some((pair) =>
+      pair.word_de === word.word_de ||
+      coversEnglish(pair.word_en, word.word_en) ||
+      coversEnglish(word.word_en, pair.word_en),
+    );
+    if (!clash) pairs.push(word);
+  }
 
   matchingPairs = pairs;
 
