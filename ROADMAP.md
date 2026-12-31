@@ -12,7 +12,7 @@ Each [milestone](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestones) is 
 
 | Version | What it gives you | Issues |
 | --- | --- | --- |
-| [v3.1.1 Solid start](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestone/1) | The app always starts, every message can be seen, and the tests cover every script | [#16](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/16), [#17](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/17), [#20](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/20), [#25](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/25), [#34](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/34) |
+| [v3.1.1 Solid start](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestone/1) | The app always starts, every message can be seen, and the tests cover every script | [#17](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/17), [#20](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/20), [#25](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/25), [#34](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/34) |
 | [v3.2.0 Fair answers](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestone/2) | A right answer counts, however it is typed | [#8](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/8), [#9](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/9), [#18](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/18), [#19](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/19) |
 | [v3.3.0 Matching for everyone](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestone/3) | Matching counts towards progress and works from the keyboard; the page is readable and calm | [#21](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/21), [#22](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/22), [#26](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/26) |
 | [v3.4.0 Reliable online words](https://github.com/UNKNOWN-X0/Deutsch-Studieren/milestone/4) | Good replies only, one load at a time, and a clear message at the free limit | [#23](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/23), [#24](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/24) |
@@ -23,8 +23,6 @@ Every issue has a type (`bug`, `enhancement` or `documentation`), one or two `ar
 ## Now
 
 **Umlauts without German keys** (stated 2026-11-19, [#8](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/8)). `tuer` and `strasse` should count, as German typists write them. *Done when* typed answers using ae, oe, ue, or ss are accepted, the real spelling is shown, and a test covers it.
-
-**Corrupt progress breaks startup** (stated 2026-12-02, [#16](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/16)). A bad `germanSRS` value stops every button working. *Done when* the app starts with corrupt saved progress, with a test.
 
 **Hidden messages** (stated 2026-12-02, [#17](https://github.com/UNKNOWN-X0/Deutsch-Studieren/issues/17)). The empty-topic and reset messages are written into a hidden section, and a failed start leaves a stale question. *Done when* each message is visible and a failed start ends the old session.
 
